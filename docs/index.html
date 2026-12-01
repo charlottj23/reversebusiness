@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>reversebusiness · CONNECT AI LAB</title>
+<meta name="description" content="Give it one business URL and dissect how the business works — who pays and why, money flow, and a clean-room starter site for your own product without copying.">
+<meta property="og:title" content="reversebusiness · CONNECT AI LAB">
+<meta property="og:description" content="Give it one business URL. Dissect how the business makes money, then generate a clean-room starter site for your own product.">
+<meta property="og:image" content="hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0A09;--bg2:#14110E;--ink:#EBE2D2;--dim:rgba(235,226,210,.64);--faint:rgba(235,226,210,.14);--gold:#D6892A;--goldhi:#F2B45A;--teal:#3FB7A6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter","Pretendard","Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;font-weight:300;line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.45;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+a{color:var(--goldhi);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+header{padding:28px 0 0;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-size:13px;letter-spacing:.3em;text-transform:uppercase;font-weight:400}.brand b{color:var(--goldhi);font-weight:400}
+nav{display:flex;align-items:center;gap:18px;font-size:14px;flex-wrap:wrap}
+.lang{display:inline-flex;border:1px solid var(--faint);border-radius:8px;overflow:hidden;margin-left:4px}
+.lang button{background:transparent;border:0;color:var(--dim);padding:5px 10px;font:400 12px/1 inherit;cursor:pointer}
+.lang button.on{background:rgba(214,137,42,.22);color:var(--goldhi)}
+.hero{padding:52px 0 24px}
+.kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--goldhi);font-weight:400;display:flex;align-items:center;gap:14px}
+.kicker::before{content:"";width:38px;height:1.5px;background:var(--gold)}
+h1{font-family:"Cormorant Garamond","Noto Serif KR",Georgia,serif;font-size:clamp(42px,6vw,84px);font-weight:400;letter-spacing:-.015em;line-height:1.03;margin:18px 0 16px;max-width:14ch}
+h1 em{font-style:italic;color:var(--goldhi)}
+.lead{font-size:clamp(16px,1.35vw,19px);color:var(--dim);max-width:44em;margin:0 0 26px}
+.cmds{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.cmd{display:inline-flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--faint);border-radius:12px;padding:12px 12px 12px 18px;font-family:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;font-size:clamp(12.5px,1.1vw,14.5px);max-width:100%}
+.cmd span{overflow-x:auto;white-space:nowrap}.cmd i{color:var(--gold);font-style:normal}
+button[data-copy]{background:rgba(214,137,42,.14);border:1px solid rgba(214,137,42,.5);color:var(--goldhi);border-radius:8px;padding:7px 14px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+button[data-copy].done{border-color:var(--teal);color:var(--teal)}
+.stage{border-radius:16px;overflow:hidden;border:1px solid var(--faint);background:#000;box-shadow:0 36px 110px rgba(0,0,0,.6)}
+.stage img{width:100%;display:block}
+.stage-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.stage-tabs button{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--faint);background:var(--bg2);border-radius:12px;padding:14px 16px;transition:border-color .15s}
+.stage-tabs button.on{border-color:var(--gold)}
+.stage-tabs small{display:block;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--goldhi);margin-bottom:4px}
+.stage-tabs span{font-size:13.5px;color:var(--dim)}
+section{padding:60px 0 10px}
+h2{font-family:"Cormorant Garamond","Noto Serif KR",Georgia,serif;font-weight:400;font-size:clamp(30px,3.6vw,48px);margin:0 0 8px}
+h2 em{font-style:italic;color:var(--goldhi)}
+.sub{color:var(--dim);margin:0 0 28px;font-size:15px;max-width:50em}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stages div{border:1px solid var(--faint);border-radius:14px;padding:22px;background:var(--bg2)}
+.stages b{font-family:Georgia,serif;font-size:30px;font-weight:400;color:var(--gold);display:block;line-height:1}
+.stages h4{margin:12px 0 6px;font-size:17px;font-weight:400}
+.stages p{margin:0;color:var(--dim);font-size:14px}
+.stages code{display:inline-block;margin-top:10px;font-family:"SF Mono",Menlo,monospace;font-size:12px;color:var(--teal)}
+table{width:100%;border-collapse:collapse;font-size:14px;border:1px solid var(--faint);background:var(--bg2);border-radius:14px;overflow:hidden}
+th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--faint);vertical-align:top}
+th{color:var(--goldhi);font-weight:400;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+tr:last-child td{border-bottom:0}
+td{color:var(--dim)}td:first-child{color:var(--ink);font-weight:400;white-space:nowrap}
+.rules{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rules li{border-left:2px solid var(--gold);padding:10px 18px;background:var(--bg2);border-radius:0 12px 12px 0;color:var(--dim);font-size:14px}
+.rules li b{color:var(--ink);font-weight:400;display:block;margin-bottom:4px;font-size:15px}
+pre{background:var(--bg2);border:1px solid var(--faint);border-radius:14px;padding:20px 22px;overflow-x:auto;font:400 13.5px/1.75 "SF Mono","JetBrains Mono",Menlo,monospace;color:var(--ink);margin:0}
+pre .c{color:var(--dim)}pre .g{color:var(--goldhi)}
+footer{margin-top:68px;border-top:1px solid var(--faint);padding:36px 0 56px;color:var(--dim);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+[data-ko]{display:none}
+html[lang="ko"] [data-en]{display:none}
+html[lang="ko"] [data-ko]{display:inline}
+html[lang="ko"] p[data-ko],html[lang="ko"] div[data-ko]{display:block}
+@media (max-width:940px){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}.stage-tabs,.rules{grid-template-columns:1fr}}
+@media (max-width:620px){.wrap{padding:0 16px}.stages{grid-template-columns:1fr}td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><b>CONNECT</b> AI LAB</div>
+  <nav>
+    <a href="https://github.com/wonseokjung/reversebusiness">GitHub</a>
+    <a href="https://github.com/wonseokjung/reversebusiness/tree/main/examples/aicitybuilders-vibecoding"><span data-en>Example</span><span data-ko>실제 예제</span></a>
+    <a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube</a>
+    <a href="https://www.aicitybuilders.com"><span data-en>Courses</span><span data-ko>강의</span></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en" class="on">EN</button>
+      <button type="button" data-set-lang="ko">한국어</button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="kicker"><span data-en>AI agent · business dissection</span><span data-ko>사업 해부 AI 에이전트</span></div>
+  <h1>
+    <span data-en>One URL in.<br><em>How the business works</em> out.</span>
+    <span data-ko>웹사이트 주소 하나로<br><em>사업 구조</em>를 해부합니다.</span>
+  </h1>
+  <p class="lead" data-en>Read how a business attracts visitors, proves value, converts, and gets paid — with every claim grounded as observed, inferred, code, or unknown. Then build a clean-room starter site for your own product without copying a single word, color, or line of code.</p>
+  <p class="lead" data-ko>유입·가치 증명·결제·재방문 구조를 근거와 함께 6칸으로 해부하고, 원본의 문구·색·코드를 한 줄도 베끼지 않은 내 버전 스타터 사이트까지 만들어 겹침 검사로 확인합니다.</p>
+
+  <div class="cmds">
+    <div class="cmd"><span><i>$</i> npx github:wonseokjung/reversebusiness</span><button data-copy="npx github:wonseokjung/reversebusiness">Copy</button></div>
+    <div class="cmd"><span><i>$</i> npx github:wonseokjung/reversebusiness https://example.com --agent claude --yes</span><button data-copy="npx github:wonseokjung/reversebusiness https://example.com --agent claude --yes">Copy</button></div>
+  </div>
+
+  <div class="stage">
+    <img id="stage-img" src="hero.gif" alt="reversebusiness dissection scene">
+  </div>
+  <div class="stage-tabs" role="tablist">
+    <button type="button" class="on" data-src="hero.gif">
+      <small>01 · <span data-en>Dissection scene</span><span data-ko>해부 장면</span></small>
+      <span data-en>Blocks separate into attract, value, pay, and return layers</span>
+      <span data-ko>화면 블록이 유입·가치·결제·재방문 층으로 분해됩니다</span>
+    </button>
+    <button type="button" data-src="flow.png">
+      <small>02 · <span data-en>Money flow</span><span data-ko>돈이 흐르는 길</span></small>
+      <span data-en>Arrive → First value → Signup → Pay → Return with evidence tags</span>
+      <span data-ko>방문 → 첫 가치 → 가입 → 결제 → 복귀까지 근거와 외부 서비스 표시</span>
+    </button>
+    <button type="button" data-src="compare.png">
+      <small>03 · <span data-en>Skeleton vs My Version</span><span data-ko>원본 뼈대 vs 내 버전</span></small>
+      <span data-en>Side-by-side comparison plus automated 0-overlap clone check</span>
+      <span data-ko>학습한 구조 뼈대와 내 클린룸 페이지를 나란히 비교 + 겹침 검사</span>
+    </button>
+  </div>
+</section>
+
+<section>
+  <h2><span data-en>Four <em>stages</em></span><span data-ko>네 단계 <em>해부 과정</em></span></h2>
+  <p class="sub" data-en>Zero npm dependencies, Node 18+ on macOS, Windows, and Linux. Optional REA integration for deeper Surface / Flow / Code capture inside an isolated temporary browser.</p>
+  <p class="sub" data-ko>의존 패키지 없이 Node 18+(macOS·Windows·Linux)에서 바로 실행됩니다. 원하면 REA(rea-agents)를 연결해 더 정밀한 3단계 읽기를 쓸 수 있습니다.</p>
+  <div class="stages">
+    <div><b>01</b><h4><span data-en>Read</span><span data-ko>읽기</span></h4><p data-en>Checks robots.txt and terms first, then gathers public evidence from up to 5 pages at human pace.</p><p data-ko>robots.txt와 약관을 먼저 확인하고, 공개 페이지 최대 5곳의 근거를 수집합니다.</p><code>source.json · evidence/</code></div>
+    <div><b>02</b><h4><span data-en>Dissect</span><span data-ko>6칸 해부</span></h4><p data-en>Fills six fixed cells (Money, Flow, Map, Tech, Evidence/Unknowns, My Version) and renders an offline viewer.</p><p data-ko>돈·흐름·구조도·기술·근거/미확인·내 버전 6칸을 채우고 오프라인 HTML 뷰어로 엽니다.</p><code>report.json · report.html</code></div>
+    <div><b>03</b><h4><span data-en>Build my version</span><span data-ko>내 버전 만들기</span></h4><p data-en>Generates a clean-room starter page from cell 6 and the learned section order using neutral styling.</p><p data-ko>6번 칸 기획과 배운 섹션 순서만으로 중립 스타일의 내 스타터 사이트를 만듭니다.</p><code>my-version/index.html</code></div>
+    <div><b>04</b><h4><span data-en>Overlap check</span><span data-ko>겹침 검사</span></h4><p data-en>Verifies zero copied 5+ word phrases, brand names, domains, or asset URLs — plus 9:16 video export.</p><p data-ko>5단어 이상 문구, 브랜드명, 도메인, 에셋 주소 겹침이 0건인지 검사하고 9:16 영상으로 저장합니다.</p><code>rebiz clone-check · video</code></div>
+  </div>
+</section>
+
+<section>
+  <h2><span data-en>Three reading depths <em>with REA</em></span><span data-ko>REA 연결 시 <em>3단계 정밀 읽기</em></span></h2>
+  <p class="sub" data-en>Every clue carries an honest label: observed, inferred, code, or unknown.</p>
+  <p class="sub" data-ko>모든 근거에는 관찰(observed)·추론(inferred)·코드 흔적(code)·미확인(unknown) 꼬리표가 붙습니다.</p>
+  <table>
+    <thead><tr><th><span data-en>Depth</span><span data-ko>단계</span></th><th><span data-en>What it inspects</span><span data-ko>살펴보는 대상</span></th><th><span data-en>Hard boundary</span><span data-ko>절대 지키지 않는 선</span></th></tr></thead>
+    <tbody>
+      <tr><td>1. Surface</td><td><span data-en>Rendered DOM text, layout rects, headings, CTAs, storage key names</span><span data-ko>렌더된 텍스트, 레이아웃 크기, 제목·CTA 구조, 스토리지 키 이름</span></td><td><span data-en>Never reads cookie or storage values</span><span data-ko>쿠키·스토리지 실제 값은 절대 읽지 않음</span></td></tr>
+      <tr><td>2. Flow</td><td><span data-en>Clicks safe expanders only (pricing tabs, FAQ accordions, "more")</span><span data-ko>가격 탭·FAQ 아코디언 등 안전한 펼치기 버튼만 클릭</span></td><td><span data-en>Never clicks login, signup, checkout, forms, or outbound links</span><span data-ko>로그인·가입·결제·폼 제출·외부 링크 클릭 금지</span></td></tr>
+      <tr><td>3. Code</td><td><span data-en>Passive scan of already-downloaded JS bundles (skipped if terms forbid)</span><span data-ko>이미 내려받은 JS 번들 수동 점검 (약관 금지 시 생략)</span></td><td><span data-en>Never calls discovered endpoints; tagged as code trace, never observed</span><span data-ko>발견한 엔드포인트 호출 금지, 관찰 사실과 엄격 분리</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2><span data-en>Non-negotiable <em>boundaries</em></span><span data-ko>타협 없는 <em>안전 원칙</em></span></h2>
+  <p class="sub" data-en>Learn the business architecture cleanly — never clone a product or bypass access controls.</p>
+  <p class="sub" data-ko>남의 사업을 그대로 베끼지 않고 구조만 정직하게 배우도록 설계했습니다.</p>
+  <ul class="rules">
+    <li><b><span data-en>No bypassing gates</span><span data-ko>인증·차단 우회 금지</span></b><span data-en>Never bypass logins, paywalls, rate limits, or CAPTCHAs; never create fake accounts.</span><span data-ko>로그인, 유료 장벽, 요청 제한, CAPTCHA를 우회하거나 가짜 계정을 만들지 않습니다.</span></li>
+    <li><b><span data-en>Public pages only</span><span data-ko>공개 페이지 전용</span></b><span data-en>Respects robots.txt and Crawl-delay, max 5 pages, 2s+ pacing, GET only, no cookies.</span><span data-ko>robots.txt를 존중하며 최대 5페이지, 2초 이상 간격, 쿠키 없는 GET 요청만 보냅니다.</span></li>
+    <li><b><span data-en>Clean-room output</span><span data-ko>클린룸 설계</span></b><span data-en>Zero target copy, logos, fonts, palettes, or code reused. Never names your app an "&lt;X&gt; clone".</span><span data-ko>원본 문구·로고·글꼴·색상·코드를 재사용하지 않으며 복제품으로 이름을 짓지 않습니다.</span></li>
+    <li><b><span data-en>Honest evidence tags</span><span data-ko>정직한 근거 표기</span></b><span data-en>Observed facts need evidence; unknown numbers stay unknown; revenue claims require a public source URL.</span><span data-ko>확인 안 된 매출·방문자 수는 억측하지 않고 unknown으로 남깁니다.</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2><span data-en>CLI <em>commands</em></span><span data-ko>주요 <em>명령어</em></span></h2>
+  <p class="sub" data-en>Works directly from your terminal or inside Claude Code, Codex, Gemini CLI, Cursor, and Antigravity.</p>
+  <p class="sub" data-ko>터미널에서 바로 돌리거나 코딩 에이전트에게 "reversebusiness로 이 사이트 해부해 줘"라고 말하면 됩니다.</p>
+  <pre><span class="g">rebiz &lt;URL&gt;</span>                                 <span class="c"># Capture + dissect + build + open offline viewer</span>
+<span class="g">rebiz fill</span> report.json --agent claude       <span class="c"># Fill interpretive cells from collected evidence</span>
+<span class="g">rebiz build</span> report.json --topic "my niche"  <span class="c"># Generate clean-room starter + overlap check</span>
+<span class="g">rebiz view</span> report.json --mine ./my-version  <span class="c"># Open interactive offline HTML viewer (EN / KO)</span>
+<span class="g">rebiz video</span> report.json --mine ./my-version <span class="c"># Export 9:16 (1080x1920) dissection short</span>
+<span class="g">rebiz clone-check</span> ./my-version --source source.json</pre>
+</section>
+
+<footer>
+  <div><b style="color:var(--ink);font-weight:400">reversebusiness</b> · MIT License · CONNECT AI LAB (AI Mentor Jay)</div>
+  <div>
+    <a href="https://github.com/wonseokjung/reversebusiness">GitHub</a> ·
+    <a href="https://github.com/morluto/rea">REA</a> ·
+    <a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube</a> ·
+    <a href="https://www.aicitybuilders.com">aicitybuilders.com</a>
+  </div>
+</footer>
+</div>
+
+<script>
+const setLang = (lang) => {
+  const l = lang === 'ko' ? 'ko' : 'en';
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-set-lang]').forEach(b => b.classList.toggle('on', b.dataset.setLang === l));
+};
+document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+const qLang = new URLSearchParams(location.search).get('lang');
+if (qLang === 'ko' || (!qLang && (navigator.language || '').toLowerCase().startsWith('ko'))) setLang('ko');
+const stageImg = document.getElementById('stage-img');
+document.querySelectorAll('.stage-tabs button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.stage-tabs button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    stageImg.src = b.dataset.src;
+  });
+});
+document.querySelectorAll('button[data-copy]').forEach(b => {
+  b.addEventListener('click', () => {
+    navigator.clipboard.writeText(b.dataset.copy).then(() => {
+      b.textContent = 'Copied';
+      b.classList.add('done');
+      setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1600);
+    });
+  });
+});
+</script>
+</body>
+</html>
