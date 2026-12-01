@@ -92,7 +92,7 @@ test('REA 를 부르는 이름은 공식 npm 패키지 하나뿐이고, Node 판
   // 실행 파일과 문서 어디에도 다른 패키지 이름이나 다른 설치 주소가 없다
   for (const f of ['bin/rebiz.mjs', 'lib/agents.mjs', 'skill/reversebusiness/tools/rea-bridge.mjs', 'skill/reversebusiness/tools/collect.mjs', 'README.md', 'AGENTS.md', 'skill/reversebusiness/SKILL.md']) {
     const text = fs.readFileSync(path.join(ROOT, f), 'utf8');
-    for (const m of text.matchAll(/npx\s+(?:-y\s+|--yes\s+)?([@\w$][@\w./:${}-]*)/g)) assert.ok(/^(rea-agents(@latest)?|github:wonseokjung\/reversebusiness|rebiz|\$\{REA_PACKAGE\}@latest)$/.test(m[1]), `${f}: npx ${m[1]}`);
+    for (const m of text.matchAll(/npx\s+(?:-y\s+|--yes\s+)?([@\w$][@\w./:${}-]*)/g)) assert.ok(/^(rea-agents(@latest)?|github:wonseokjung\/reversebusiness|github:wonseokjung\/eldo|rebiz|\$\{REA_PACKAGE\}@latest)$/.test(m[1]), `${f}: npx ${m[1]}`);
     assert.ok(!/npm\s+(i|install)\s+(-g\s+|--global\s+)?(?!rea-agents)[a-z@]/.test(text), f);
     assert.ok(!/dangerously|skip-permissions|--no-sandbox|danger-full-access/.test(text), `${f}: 권한 확인을 건너뛰는 옵션`);
   }
