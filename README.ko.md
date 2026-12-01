@@ -1,6 +1,6 @@
 <p align="center">
   <b>CONNECT AI LAB · 모두를 위한 AI 교육</b><br>
-  <a href="https://www.youtube.com/@CONNECT-AI-LAB">유튜브 CONNECT AI LAB</a> · <a href="https://www.aicitybuilders.com">강의 aicitybuilders.com</a>
+  <a href="https://wonseokjung.github.io/reversebusiness/?lang=ko"><b>라이브 페이지</b></a> · <a href="https://www.youtube.com/@CONNECT-AI-LAB">유튜브 CONNECT AI LAB</a> · <a href="https://www.aicitybuilders.com">강의 aicitybuilders.com</a>
 </p>
 
 <p align="center">
